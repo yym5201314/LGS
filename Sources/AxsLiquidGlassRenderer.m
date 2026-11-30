@@ -38,7 +38,7 @@ _Static_assert(sizeof(axs_liquidglass_geometry_t) == 32, "geometry must match th
     }
     CAMetalLayer *layer = [CAMetalLayer layer];
     layer.device = metal.axs_liquidglass_device;
-    layer.pixelFormat = MTLPixelFormatBGRA8Unorm_srgb;
+    layer.pixelFormat = MTLPixelFormatBGRA8Unorm_sRGB;
     layer.framebufferOnly = YES;
     layer.opaque = NO;
     layer.maximumDrawableCount = 3;

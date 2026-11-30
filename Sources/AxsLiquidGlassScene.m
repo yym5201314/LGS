@@ -135,7 +135,7 @@ static const NSTimeInterval AxsLiquidGlassSceneMaximumAge = 0.3;
     }
 
     MTLTextureDescriptor *descriptor =
-        [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatBGRA8Unorm_srgb
+        [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatBGRA8Unorm_sRGB
                                                            width:width
                                                           height:height
                                                        mipmapped:YES];
