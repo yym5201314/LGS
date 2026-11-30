@@ -12,8 +12,8 @@ typedef struct {
 _Static_assert(sizeof(axs_liquidglass_geometry_t) == 32, "geometry must match the Metal struct");
 
 @interface AxsLiquidGlassRenderer ()
-@property (nonatomic, strong, nullable) CAMetalLayer *axs_liquidglass_metalLayer;
-@property (nonatomic, strong, nullable) CADisplayLink *axs_liquidglass_displayLink;
+@property (nonatomic, strong) CAMetalLayer *axs_liquidglass_metalLayer;
+@property (nonatomic, strong) CADisplayLink *axs_liquidglass_displayLink;
 @property (nonatomic, assign) BOOL axs_liquidglass_hasRenderedFrame;
 @property (nonatomic, assign) BOOL axs_liquidglass_reportedFailure;
 @end

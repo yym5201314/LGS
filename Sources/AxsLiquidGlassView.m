@@ -16,7 +16,7 @@ static NSHashTable<AxsLiquidGlassView *> *axs_liquidglass_live_views(void) {
 
 @interface AxsLiquidGlassView ()
 @property (nonatomic, strong) UIVisualEffectView *axs_liquidglass_fallbackView;
-@property (nonatomic, strong, nullable) AxsLiquidGlassRenderer *axs_liquidglass_renderer;
+@property (nonatomic, strong) AxsLiquidGlassRenderer *axs_liquidglass_renderer;
 @property (nonatomic, strong) AxsLiquidGlassMaterial *axs_liquidglass_material;
 @property (nonatomic, strong) CAGradientLayer *axs_liquidglass_tintLayer;
 @property (nonatomic, assign, getter=axs_liquidglass_isCover) BOOL axs_liquidglass_cover;

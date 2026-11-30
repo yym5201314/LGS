@@ -56,7 +56,7 @@ static const NSTimeInterval AxsLiquidGlassSceneMaximumAge = 0.3;
     [self.lock unlock];
 }
 
-- (nullable id<MTLTexture>)axs_liquidglass_textureForWindow:(UIWindow *)window {
+- (id<MTLTexture>)axs_liquidglass_textureForWindow:(UIWindow *)window {
     if (!window || !AxsLiquidGlassMetal.axs_liquidglass_shared.axs_liquidglass_isAvailable) {
         return nil;
     }
@@ -92,7 +92,7 @@ static const NSTimeInterval AxsLiquidGlassSceneMaximumAge = 0.3;
     return texture;
 }
 
-- (nullable id<MTLTexture>)axs_liquidglass_captureWindow:(UIWindow *)window {
+- (id<MTLTexture>)axs_liquidglass_captureWindow:(UIWindow *)window {
     CGSize pointSize = window.bounds.size;
     if (pointSize.width < 1.0 || pointSize.height < 1.0) {
         return nil;
@@ -126,7 +126,7 @@ static const NSTimeInterval AxsLiquidGlassSceneMaximumAge = 0.3;
     return [self axs_liquidglass_textureFromImage:cgImage];
 }
 
-- (nullable id<MTLTexture>)axs_liquidglass_textureFromImage:(CGImageRef)image {
+- (id<MTLTexture>)axs_liquidglass_textureFromImage:(CGImageRef)image {
     id<MTLDevice> device = AxsLiquidGlassMetal.axs_liquidglass_shared.axs_liquidglass_device;
     size_t width = CGImageGetWidth(image);
     size_t height = CGImageGetHeight(image);

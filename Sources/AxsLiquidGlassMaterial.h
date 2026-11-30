@@ -92,7 +92,7 @@ _Static_assert(sizeof(AxsLiquidGlassBackgroundSDFUniforms) == 320, "layout");
 @interface AxsLiquidGlassMaterial : NSObject
 
 // A nil recipe falls back to the values recovered from NativeTabRecipe.json.
-+ (instancetype)axs_liquidglass_materialWithRecipe:(nullable NSDictionary *)recipe;
++ (instancetype)axs_liquidglass_materialWithRecipe:(NSDictionary *)recipe;
 
 @property (nonatomic, assign, getter=axs_liquidglass_isDark) BOOL axs_liquidglass_dark;
 @property (nonatomic, assign) double axs_liquidglass_refractionStrength;

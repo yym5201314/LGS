@@ -7,11 +7,11 @@
 // so the surface can be paused when the host leaves the window.
 @interface AxsLiquidGlassRenderer : UIView
 
-@property (nonatomic, strong, nullable) AxsLiquidGlassMaterial *axs_liquidglass_material;
+@property (nonatomic, strong) AxsLiquidGlassMaterial *axs_liquidglass_material;
 @property (nonatomic, assign) CGFloat axs_liquidglass_cornerRadius;
 
 // Runs on the main queue once the first glass frame has been committed.
-@property (nonatomic, copy, nullable) dispatch_block_t axs_liquidglass_onFirstFrame;
+@property (nonatomic, copy) dispatch_block_t axs_liquidglass_onFirstFrame;
 
 - (void)axs_liquidglass_configure;
 - (void)axs_liquidglass_refresh;

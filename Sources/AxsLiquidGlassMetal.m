@@ -53,8 +53,8 @@ static NSArray<NSNumber *> *axs_liquidglass_language_versions(void) {
 }
 
 @interface AxsLiquidGlassMetal ()
-@property (nonatomic, strong, nullable) id<MTLDevice> device;
-@property (nonatomic, strong, nullable) id<MTLCommandQueue> queue;
+@property (nonatomic, strong) id<MTLDevice> device;
+@property (nonatomic, strong) id<MTLCommandQueue> queue;
 @property (nonatomic, strong) NSMutableDictionary<NSString *, id<MTLLibrary>> *libraries;
 @property (nonatomic, strong) NSMutableDictionary<NSString *, NSString *> *failures;
 @property (nonatomic, strong) NSMutableDictionary<NSString *, id<MTLRenderPipelineState>> *pipelines;
@@ -91,7 +91,7 @@ static NSArray<NSNumber *> *axs_liquidglass_language_versions(void) {
     return self.device != nil && self.queue != nil;
 }
 
-- (nullable NSString *)axs_liquidglass_sourceForModule:(NSString *)module error:(NSError **)error {
+- (NSString *)axs_liquidglass_sourceForModule:(NSString *)module error:(NSError **)error {
     NSArray<NSString *> *names = axs_liquidglass_module_file_names(module);
     if (names.count == 0) {
         if (error) {
@@ -122,8 +122,8 @@ static NSArray<NSNumber *> *axs_liquidglass_language_versions(void) {
     return source;
 }
 
-- (nullable id<MTLLibrary>)axs_liquidglass_libraryForModule:(NSString *)module
-                                                      error:(NSError **)error {
+- (id<MTLLibrary>)axs_liquidglass_libraryForModule:(NSString *)module
+                                             error:(NSError **)error {
     if (!self.axs_liquidglass_isAvailable) {
         if (error) {
             *error = [NSError errorWithDomain:@"com.axs.liquidglass" code:3 userInfo:@{
@@ -199,7 +199,7 @@ static NSArray<NSNumber *> *axs_liquidglass_language_versions(void) {
     });
 }
 
-- (nullable id<MTLRenderPipelineState>)axs_liquidglass_pipelineForModule:(NSString *)module
+- (id<MTLRenderPipelineState>)axs_liquidglass_pipelineForModule:(NSString *)module
                                                          vertexFunction:(NSString *)vertex
                                                        fragmentFunction:(NSString *)fragment
                                                             pixelFormat:(MTLPixelFormat)pixelFormat
