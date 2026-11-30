@@ -1,0 +1,27 @@
+{
+  "schema": "liquidglass.controlcenter-motion",
+  "system": "iOS 27.1",
+  "build": "24A94425",
+  "spring": {
+    "dampingRatio": 0.845,
+    "response": 0.531,
+    "trackingDampingRatio": 0.86,
+    "trackingResponse": 0.15,
+    "retargetImpulse": 0,
+    "trackingRetargetImpulse": 0,
+    "smoothingAndProjectionEnabled": false
+  },
+  "oversizeRubberbandingRange": 24,
+  "undersizeRubberbandingRange": 16,
+  "rubberbandCoefficient": 0.55,
+  "labelTransitionCrossblurRadius": 6,
+  "blurPocketWidth": 45,
+  "blurPocketFadeDuration": 0.3,
+  "hapticIntensity": 0.95,
+  "handle": {"lineWidth":13,"lineLength":36,"cornerRadius":18,"horizontalOffset":-1,"verticalOffset":-1},
+  "provenance": {
+    "spring": "27.1 SBFFluidBehaviorSettings instance; CCUIControlResizingSettings properties and setDefaultValues; animation mode dispatch verified in SpringBoardFoundation",
+    "rubberband": "ControlCenterUI 0x58c4c..0x58ee8, CCUIControlResizingSettings 0x2e748; BaseBoardUI BSUIConstrainValueToIntervalWithRubberBand and BSIntervalInterpolatorUIRubberBanding",
+    "evidence": "evidence/controlcenter-27.1/alignment/native/"
+  }
+}
