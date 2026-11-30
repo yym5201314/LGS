@@ -160,7 +160,7 @@ static char AxsLiquidGlassAssociatedViewKey;
     AxsLiquidGlassView *glass = objc_getAssociatedObject(view, &AxsLiquidGlassAssociatedViewKey);
     if (!glass) {
         BOOL cover = feature == AxsLiquidGlassFeatureLockScreenCover;
-        glass = [[AxsLiquidGlassView alloc] axs_liquidglass_initWithFeature:feature cover:cover];
+        glass = [AxsLiquidGlassView axs_liquidglass_viewWithFeature:feature cover:cover];
         objc_setAssociatedObject(view, &AxsLiquidGlassAssociatedViewKey, glass,
                                  OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         [container insertSubview:glass atIndex:0];

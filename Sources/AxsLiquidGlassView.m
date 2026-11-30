@@ -20,57 +20,61 @@ static NSHashTable<AxsLiquidGlassView *> *axs_liquidglass_live_views(void) {
 @property (nonatomic, strong) AxsLiquidGlassMaterial *axs_liquidglass_material;
 @property (nonatomic, strong) CAGradientLayer *axs_liquidglass_tintLayer;
 @property (nonatomic, assign, getter=axs_liquidglass_isCover) BOOL axs_liquidglass_cover;
+
+- (void)axs_liquidglass_setupWithFeature:(AxsLiquidGlassFeature)feature cover:(BOOL)cover;
 @end
 
 @implementation AxsLiquidGlassView
 
-- (instancetype)axs_liquidglass_initWithFeature:(AxsLiquidGlassFeature)feature cover:(BOOL)cover {
-    self = [super initWithFrame:CGRectZero];
-    if (self) {
-        _axs_liquidglass_feature = feature;
-        _axs_liquidglass_cover = cover;
-        // A non-interactive view never receives touches, so no hit-test override is needed.
-        self.userInteractionEnabled = NO;
-        self.backgroundColor = UIColor.clearColor;
-        self.opaque = NO;
-        self.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-        self.layer.masksToBounds = YES;
++ (instancetype)axs_liquidglass_viewWithFeature:(AxsLiquidGlassFeature)feature cover:(BOOL)cover {
+    AxsLiquidGlassView *view = [[self alloc] initWithFrame:CGRectZero];
+    [view axs_liquidglass_setupWithFeature:feature cover:cover];
+    return view;
+}
 
-        // The blur stays visible until the first Metal frame is committed, and permanently
-        // when Metal or the shader sources are unavailable.
-        UIBlurEffect *blur = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterial];
-        _axs_liquidglass_fallbackView = [[UIVisualEffectView alloc] initWithEffect:blur];
-        _axs_liquidglass_fallbackView.userInteractionEnabled = NO;
-        _axs_liquidglass_fallbackView.autoresizingMask =
+- (void)axs_liquidglass_setupWithFeature:(AxsLiquidGlassFeature)feature cover:(BOOL)cover {
+    _axs_liquidglass_feature = feature;
+    _axs_liquidglass_cover = cover;
+    // A non-interactive view never receives touches, so no hit-test override is needed.
+    self.userInteractionEnabled = NO;
+    self.backgroundColor = UIColor.clearColor;
+    self.opaque = NO;
+    self.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.layer.masksToBounds = YES;
+
+    // The blur stays visible until the first Metal frame is committed, and permanently
+    // when Metal or the shader sources are unavailable.
+    UIBlurEffect *blur = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterial];
+    _axs_liquidglass_fallbackView = [[UIVisualEffectView alloc] initWithEffect:blur];
+    _axs_liquidglass_fallbackView.userInteractionEnabled = NO;
+    _axs_liquidglass_fallbackView.autoresizingMask =
+        UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    [self addSubview:_axs_liquidglass_fallbackView];
+
+    if (AxsLiquidGlassMetal.axs_liquidglass_shared.axs_liquidglass_isAvailable &&
+        axs_liquidglass_live_views().count < 16) {
+        // Each surface owns a CAMetalLayer; beyond this budget the blurred
+        // fallback keeps memory and GPU cost bounded on control-heavy screens.
+        _axs_liquidglass_renderer = [[AxsLiquidGlassRenderer alloc] initWithFrame:self.bounds];
+        _axs_liquidglass_renderer.autoresizingMask =
             UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-        [self addSubview:_axs_liquidglass_fallbackView];
-
-        if (AxsLiquidGlassMetal.axs_liquidglass_shared.axs_liquidglass_isAvailable &&
-            axs_liquidglass_live_views().count < 16) {
-            // Each surface owns a CAMetalLayer; beyond this budget the blurred
-            // fallback keeps memory and GPU cost bounded on control-heavy screens.
-            _axs_liquidglass_renderer = [[AxsLiquidGlassRenderer alloc] initWithFrame:self.bounds];
-            _axs_liquidglass_renderer.autoresizingMask =
-                UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-            __weak typeof(self) weakSelf = self;
-            _axs_liquidglass_renderer.axs_liquidglass_onFirstFrame = ^{
-                [weakSelf axs_liquidglass_revealRenderer];
-            };
-            [self addSubview:_axs_liquidglass_renderer];
-            [_axs_liquidglass_renderer axs_liquidglass_configure];
-        }
-
-        _axs_liquidglass_tintLayer = [CAGradientLayer layer];
-        _axs_liquidglass_tintLayer.hidden = YES;
-        _axs_liquidglass_tintLayer.startPoint = CGPointMake(0.0, 0.0);
-        _axs_liquidglass_tintLayer.endPoint = CGPointMake(1.0, 1.0);
-        _axs_liquidglass_tintLayer.opacity = 0.22f;
-        [self.layer addSublayer:_axs_liquidglass_tintLayer];
-
-        [axs_liquidglass_live_views() addObject:self];
-        [self axs_liquidglass_reloadConfiguration];
+        __weak typeof(self) weakSelf = self;
+        _axs_liquidglass_renderer.axs_liquidglass_onFirstFrame = ^{
+            [weakSelf axs_liquidglass_revealRenderer];
+        };
+        [self addSubview:_axs_liquidglass_renderer];
+        [_axs_liquidglass_renderer axs_liquidglass_configure];
     }
-    return self;
+
+    _axs_liquidglass_tintLayer = [CAGradientLayer layer];
+    _axs_liquidglass_tintLayer.hidden = YES;
+    _axs_liquidglass_tintLayer.startPoint = CGPointMake(0.0, 0.0);
+    _axs_liquidglass_tintLayer.endPoint = CGPointMake(1.0, 1.0);
+    _axs_liquidglass_tintLayer.opacity = 0.22f;
+    [self.layer addSublayer:_axs_liquidglass_tintLayer];
+
+    [axs_liquidglass_live_views() addObject:self];
+    [self axs_liquidglass_reloadConfiguration];
 }
 
 - (void)dealloc {

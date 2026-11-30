@@ -8,7 +8,7 @@
 // recovered optics shader. It never becomes first responder or swallows touches.
 @interface AxsLiquidGlassView : UIView
 
-- (instancetype)axs_liquidglass_initWithFeature:(AxsLiquidGlassFeature)feature cover:(BOOL)cover;
++ (instancetype)axs_liquidglass_viewWithFeature:(AxsLiquidGlassFeature)feature cover:(BOOL)cover;
 
 @property (nonatomic, readonly) AxsLiquidGlassFeature axs_liquidglass_feature;
 @property (nonatomic, assign) CGFloat axs_liquidglass_cornerRadius;
