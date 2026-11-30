@@ -48,8 +48,12 @@ static NSArray<NSString *> *axs_liquidglass_module_file_names(NSString *module) 
 }
 
 static NSArray<NSNumber *> *axs_liquidglass_language_versions(void) {
-    // 2.4 covers iOS 15 devices; 3.0 is the fallback for newer toolchains.
-    return @[@(MTLLanguageVersion2_4), @(MTLLanguageVersion3_0)];
+    // 2.4 covers iOS 15 devices; 3.0 is only offered as a fallback where the OS has it.
+    NSMutableArray<NSNumber *> *versions = [NSMutableArray arrayWithObject:@(MTLLanguageVersion2_4)];
+    if (@available(iOS 16.0, *)) {
+        [versions addObject:@(MTLLanguageVersion3_0)];
+    }
+    return versions;
 }
 
 @interface AxsLiquidGlassMetal ()
