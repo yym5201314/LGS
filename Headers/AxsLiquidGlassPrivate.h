@@ -32,6 +32,9 @@
 @interface NCNotificationShortLookView : UIView
 @end
 
+@interface NCNotificationShortLookViewController : UIViewController
+@end
+
 @interface _UIContextMenuListView : UIView
 @end
 
